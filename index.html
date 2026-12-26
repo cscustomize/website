@@ -1,0 +1,1194 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070707">
+<meta name="description" content="CS Customize 17 - Personalized surprise websites, birthday websites and digital invitations.">
+<title>CS CUSTOMIZE 17 | Luxury Digital Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#070707;
+ --gold:#d8b66f;
+ --light:#f5e5bd;
+ --muted:#aaa;
+ --line:#d8b66f30;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Montserrat,sans-serif;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+/* GOLD PARTICLES */
+
+#particles{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
+ overflow:hidden;
+}
+.particle{
+ position:absolute;
+ width:3px;
+ height:3px;
+ background:#e9c879;
+ border-radius:50%;
+ box-shadow:0 0 12px #e8c477;
+ animation:float linear infinite;
+ opacity:0;
+}
+@keyframes float{
+ 0%{transform:translateY(105vh) translateX(0);opacity:0}
+ 15%{opacity:.8}
+ 85%{opacity:.7}
+ 100%{transform:translateY(-10vh) translateX(65px);opacity:0}
+}
+
+/* NAVIGATION */
+
+nav{
+ position:sticky;
+ top:0;
+ z-index:100;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:20px 7%;
+ background:#080808ef;
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
+}
+.logo{
+ font-size:20px;
+ font-weight:900;
+ letter-spacing:2px;
+}
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:25px}
+.navlinks a{
+ font-size:10px;
+ font-weight:700;
+ letter-spacing:1.5px;
+ color:#ccc;
+ transition:.3s;
+}
+.navlinks a:hover{color:var(--gold)}
+.nav-cta{
+ border:1px solid var(--gold);
+ padding:12px 18px;
+ color:var(--gold);
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+}
+
+/* HERO */
+
+.hero{
+ min-height:780px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ padding:110px 9%;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 80% 45%,#8d642b2b,transparent 35%),
+ radial-gradient(ellipse at 20% 80%,#c79d4320,transparent 30%),
+ linear-gradient(135deg,#080808,#11100d,#080808);
+}
+.hero:before{
+ content:"CS";
+ position:absolute;
+ right:-3%;
+ top:5%;
+ font-family:'Playfair Display';
+ font-size:clamp(250px,42vw,570px);
+ color:#ffffff04;
+ font-weight:700;
+ pointer-events:none;
+}
+.hero-content{
+ position:relative;
+ z-index:2;
+ max-width:950px;
+}
+.brand-tag{
+ display:inline-block;
+ border:1px solid var(--gold);
+ color:var(--gold);
+ padding:13px 20px;
+ font-size:12px;
+ letter-spacing:4px;
+ animation:fadeUp 1s ease both;
+}
+.hero h1{
+ font-size:clamp(48px,8vw,100px);
+ line-height:1.03;
+ font-weight:900;
+ letter-spacing:-4px;
+ margin:35px 0;
+ animation:fadeUp 1.2s ease both;
+}
+.hero h1 span{
+ color:var(--gold);
+ text-shadow:0 0 35px #d8b66f50;
+}
+.hero h1 em{
+ font-family:'Playfair Display';
+ font-weight:500;
+}
+.hero p{
+ color:#b8b8b8;
+ line-height:2;
+ max-width:620px;
+ font-size:14px;
+ animation:fadeUp 1.5s ease both;
+}
+.hero-buttons{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+ margin-top:35px;
+ animation:fadeUp 1.8s ease both;
+}
+.gold-btn,.line-btn{
+ display:inline-block;
+ padding:16px 27px;
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:1.5px;
+ transition:.3s;
+ cursor:pointer;
+}
+.gold-btn{
+ color:#100e09;
+ background:linear-gradient(110deg,#b58c46,#f5dfa6,#b58c46);
+ background-size:200%;
+}
+.gold-btn:hover{
+ background-position:right;
+ transform:translateY(-4px);
+}
+.line-btn{
+ border:1px solid var(--gold);
+ color:var(--gold);
+}
+.line-btn:hover{
+ background:var(--gold);
+ color:#080808;
+}
+.hero-bottom{
+ display:flex;
+ gap:55px;
+ margin-top:75px;
+ animation:fadeUp 2s ease both;
+}
+.hero-stat strong{
+ font:32px 'Playfair Display';
+ color:var(--gold);
+ display:block;
+}
+.hero-stat small{
+ font-size:9px;
+ letter-spacing:2px;
+ color:#999;
+}
+@keyframes fadeUp{
+ from{opacity:0;transform:translateY(35px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* MOVING TEXT */
+
+.marquee{
+ overflow:hidden;
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ padding:22px 0;
+ background:#0c0b09;
+}
+.marquee-track{
+ display:flex;
+ white-space:nowrap;
+ width:max-content;
+ animation:marquee 28s linear infinite;
+}
+.marquee span{
+ color:var(--gold);
+ font-size:13px;
+ font-weight:800;
+ letter-spacing:4px;
+ padding:0 35px;
+}
+@keyframes marquee{
+ to{transform:translateX(-50%)}
+}
+
+/* SECTIONS */
+
+section{
+ position:relative;
+ z-index:1;
+ padding:100px 8%;
+}
+.section-head{margin-bottom:50px}
+.section-head small{
+ color:var(--gold);
+ font-size:10px;
+ letter-spacing:5px;
+ font-weight:800;
+}
+.section-head h2{
+ font-size:clamp(35px,5vw,58px);
+ font-weight:900;
+ margin:17px 0;
+ letter-spacing:-2px;
+}
+.section-head h2 span{color:var(--gold)}
+.section-head p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.9;
+ max-width:620px;
+}
+.center{text-align:center}
+.center p{margin:auto}
+
+/* SERVICES */
+
+.services{background:#0c0c0c}
+.service-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.service{
+ position:relative;
+ overflow:hidden;
+ min-height:245px;
+ padding:32px 27px;
+ background:linear-gradient(145deg,#1b1915,#101010);
+ border:1px solid #ffffff13;
+ transition:.45s;
+}
+.service:after{
+ content:"";
+ position:absolute;
+ top:-100%;
+ left:-60%;
+ width:40%;
+ height:300%;
+ background:#ffffff0b;
+ transform:rotate(25deg);
+ transition:.7s;
+ pointer-events:none;
+}
+.service:hover:after{left:130%}
+.service:hover{
+ transform:translateY(-9px);
+ border-color:var(--gold);
+ box-shadow:0 15px 40px #0008;
+}
+.service .num{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:3px;
+}
+.service .icon{
+ font-size:38px;
+ margin:25px 0;
+ display:inline-block;
+ transition:.5s;
+}
+.service:hover .icon{
+ transform:scale(1.2) rotate(8deg);
+}
+.service h3{
+ font:600 25px 'Playfair Display';
+ margin-bottom:12px;
+}
+.service p{
+ color:#aaa;
+ font-size:12px;
+ line-height:1.9;
+}
+
+/* SHOWCASE */
+
+.showcase{
+ background:
+ radial-gradient(ellipse at 50% 50%,#98702b14,transparent 65%),
+ #080808;
+}
+.demo-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.demo-card{
+ background:#121212;
+ border:1px solid #ffffff20;
+ overflow:hidden;
+ transition:.4s;
+}
+.demo-card:hover{
+ transform:translateY(-8px);
+ border-color:var(--gold);
+ box-shadow:0 15px 40px #0009;
+}
+.demo-cover{
+ height:165px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#302415,#101010);
+ position:relative;
+ overflow:hidden;
+}
+.demo-cover:before{
+ content:"";
+ position:absolute;
+ width:150px;
+ height:150px;
+ border:1px solid #d8b66f50;
+ border-radius:50%;
+ animation:rotate 12s linear infinite;
+}
+.demo-cover:after{
+ content:"";
+ position:absolute;
+ width:115px;
+ height:115px;
+ border:1px solid #d8b66f30;
+ border-radius:50%;
+ animation:rotate 8s linear infinite reverse;
+}
+.demo-cover span{
+ font-size:45px;
+ z-index:1;
+}
+@keyframes rotate{
+ to{transform:rotate(360deg)}
+}
+.demo-info{padding:24px}
+.demo-info small{
+ color:var(--gold);
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:3px;
+}
+.demo-info h3{
+ font:23px 'Playfair Display';
+ margin:12px 0;
+}
+.demo-info p{
+ color:#aaa;
+ font-size:11px;
+ line-height:1.8;
+}
+.demo-link{
+ display:inline-block;
+ margin-top:20px;
+ color:var(--gold);
+ font-size:10px;
+ font-weight:900;
+ letter-spacing:1.5px;
+ border-bottom:1px solid var(--gold);
+ padding-bottom:7px;
+}
+.empty{
+ border:1px dashed #d8b66f55;
+ padding:35px;
+ text-align:center;
+ color:#999;
+ grid-column:1/-1;
+ font-size:13px;
+ line-height:2;
+}
+
+/* PRICING */
+
+.pricing{background:#11100e}
+.price-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.price-card{
+ background:#090909;
+ padding:35px 27px;
+ border:1px solid #ffffff1c;
+ transition:.4s;
+ position:relative;
+ overflow:hidden;
+}
+.price-card:hover{
+ transform:translateY(-8px);
+ border-color:var(--gold);
+}
+.price-card.popular{
+ border-color:var(--gold);
+ background:linear-gradient(145deg,#292012,#090909);
+}
+.popular-tag{
+ position:absolute;
+ right:0;
+ top:0;
+ background:var(--gold);
+ color:#080808;
+ padding:9px 14px;
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+.price-card h3{
+ font:27px 'Playfair Display';
+}
+.price{
+ font-size:48px;
+ font-weight:900;
+ color:var(--gold);
+ margin:20px 0 5px;
+}
+.price-card .sub{
+ color:#999;
+ font-size:11px;
+}
+.price-card ul{
+ list-style:none;
+ margin:27px 0;
+}
+.price-card li{
+ color:#ccc;
+ font-size:12px;
+ padding:12px 0;
+ border-bottom:1px solid #ffffff12;
+}
+.price-card li:before{
+ content:"✦";
+ color:var(--gold);
+ margin-right:12px;
+}
+.price-card .gold-btn{
+ display:block;
+ text-align:center;
+}
+
+/* CONTACT */
+
+.contact{
+ text-align:center;
+ padding:120px 8%;
+ background:
+ radial-gradient(ellipse at 50% 0%,#b68b3b22,transparent 60%),
+ #080808;
+}
+.contact h2{
+ font-size:clamp(42px,7vw,82px);
+ font-weight:900;
+ line-height:1.1;
+ margin:25px 0;
+}
+.contact h2 span{
+ color:var(--gold);
+ font-family:'Playfair Display';
+ font-style:italic;
+}
+.contact p{
+ color:#aaa;
+ max-width:600px;
+ margin:auto;
+ line-height:2;
+ font-size:13px;
+}
+.contact .gold-btn{margin-top:35px}
+.contact-id{
+ display:block;
+ color:var(--gold);
+ font-size:16px;
+ font-weight:800;
+ letter-spacing:3px;
+ margin-top:35px;
+}
+
+/* FOOTER */
+
+footer{
+ position:relative;
+ z-index:1;
+ text-align:center;
+ padding:45px 7%;
+ border-top:1px solid var(--line);
+ background:#050505;
+}
+footer h2{
+ font-size:24px;
+ letter-spacing:3px;
+}
+footer h2 span{color:var(--gold)}
+footer p{
+ color:#888;
+ font-size:10px;
+ line-height:2;
+ margin-top:15px;
+}
+
+/* SCROLL REVEAL */
+
+.reveal{
+ opacity:0;
+ transform:translateY(35px);
+ transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:850px){
+ .service-grid,.demo-grid,.price-grid{
+  grid-template-columns:repeat(2,1fr);
+ }
+ .navlinks{gap:12px}
+ .navlinks a{font-size:9px}
+}
+@media(max-width:580px){
+ nav{
+  flex-direction:column;
+  gap:17px;
+  padding:18px 4%;
+ }
+ .navlinks{
+  flex-wrap:wrap;
+  justify-content:center;
+ }
+ .nav-cta{display:none}
+ .hero{
+  padding:85px 6%;
+  min-height:720px;
+ }
+ .hero h1{letter-spacing:-2px}
+ .hero-bottom{
+  gap:22px;
+  flex-wrap:wrap;
+ }
+ section{padding:75px 6%}
+ .service-grid,.demo-grid,.price-grid{
+  grid-template-columns:1fr;
+ }
+ .hero-stat strong{font-size:26px}
+ .section-head h2{letter-spacing:-1px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- NAVIGATION -->
+
+<nav>
+ <a class="logo" href="#home">CS <span>CUSTOMIZE 17</span></a>
+
+ <div class="navlinks">
+  <a href="#home">HOME</a>
+  <a href="#services">SERVICES</a>
+  <a href="#demos">DEMOS</a>
+  <a href="#pricing">PRICING</a>
+  <a href="#contact">CONTACT</a>
+ </div>
+
+ <a class="nav-cta" href="#contact">LET'S TALK ↗</a>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+ <div class="hero-content">
+
+  <a class="brand-tag"
+  href="https://www.instagram.com/cs_customize_17/"
+  target="_blank"
+  rel="noopener noreferrer">@CS_CUSTOMIZE_17</a>
+
+  <h1>
+   WE TURN<br>
+   YOUR IDEAS INTO<br>
+   <span><em>EXPERIENCES.</em></span>
+  </h1>
+
+  <p>
+   Premium Digital Invitations. Personalized Surprise Websites.
+   Birthday Experiences. Wedding & Event Websites.
+   We create beautiful digital experiences that make every
+   special moment unforgettable.
+  </p>
+
+  <div class="hero-buttons">
+   <a class="gold-btn" href="#services">EXPLORE OUR SERVICES ↗</a>
+   <a class="line-btn" href="#demos">DISCOVER OUR WORK</a>
+  </div>
+
+  <div class="hero-bottom">
+   <div class="hero-stat">
+    <strong>01</strong><small>YOUR IDEA</small>
+   </div>
+   <div class="hero-stat">
+    <strong>∞</strong><small>POSSIBILITIES</small>
+   </div>
+   <div class="hero-stat">
+    <strong>100%</strong><small>PERSONALIZED</small>
+   </div>
+  </div>
+
+ </div>
+</header>
+
+<!-- MOVING STRIP -->
+
+<div class="marquee">
+ <div class="marquee-track">
+  <span>DIGITAL INVITATIONS ✦</span>
+  <span>SURPRISE WEBSITES ✦</span>
+  <span>BIRTHDAY EXPERIENCES ✦</span>
+  <span>WEDDING WEBSITES ✦</span>
+  <span>EVENT DESIGNS ✦</span>
+  <span>DIGITAL INVITATIONS ✦</span>
+  <span>SURPRISE WEBSITES ✦</span>
+  <span>BIRTHDAY EXPERIENCES ✦</span>
+  <span>WEDDING WEBSITES ✦</span>
+  <span>EVENT DESIGNS ✦</span>
+ </div>
+</div>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+ <div class="section-head reveal">
+  <small>01 / WHAT WE CREATE</small>
+  <h2>OUR <span>EXPERTISE.</span></h2>
+  <p>
+   We bring your special moments to life with creative,
+   personalized and beautifully designed websites.
+  </p>
+ </div>
+
+ <div class="service-grid">
+
+  <article class="service reveal">
+   <div class="num">01 — CELEBRATIONS</div>
+   <div class="icon">🎂</div>
+   <h3>Birthday Websites</h3>
+   <p>Unique birthday experiences with photos, memories,
+   emotional letters and interactive surprises.</p>
+  </article>
+
+  <article class="service reveal">
+   <div class="num">02 — WEDDINGS</div>
+   <div class="icon">💍</div>
+   <h3>Wedding Invitations</h3>
+   <p>Elegant digital wedding invitations with couple
+   introductions, event details and beautiful designs.</p>
+  </article>
+
+  <article class="service reveal">
+   <div class="num">03 — EVENTS</div>
+   <div class="icon">🎉</div>
+   <h3>Event Invitations</h3>
+   <p>Creative digital invitations for parties, functions,
+   celebrations and memorable occasions.</p>
+  </article>
+
+  <article class="service reveal">
+   <div class="num">04 — EMOTIONS</div>
+   <div class="icon">❤️</div>
+   <h3>Love Surprises</h3>
+   <p>Romantic personalized websites with stories,
+   photos, letters and meaningful memories.</p>
+  </article>
+
+  <article class="service reveal">
+   <div class="num">05 — MEMORIES</div>
+   <div class="icon">🌹</div>
+   <h3>Anniversary Websites</h3>
+   <p>Celebrate a beautiful journey with memories,
+   photo galleries and personalized wishes.</p>
+  </article>
+
+  <article class="service reveal">
+   <div class="num">06 — CUSTOM WORK</div>
+   <div class="icon">✨</div>
+   <h3>Custom Websites</h3>
+   <p>Have your own creative idea? We can design a
+   personalized website around your requirements.</p>
+  </article>
+
+ </div>
+</section>
+
+<!-- DEMOS -->
+
+<section class="showcase" id="demos">
+
+ <div class="section-head reveal">
+  <small>02 / OUR PORTFOLIO</small>
+  <h2>EXPLORE OUR <span>CREATIONS.</span></h2>
+  <p>
+   Every design tells a story. Explore our demo websites
+   and choose the experience you love.
+  </p>
+ </div>
+
+ <div class="demo-grid" id="demoGrid"></div>
+
+</section>
+
+<!-- PRICING -->
+
+<section class="pricing" id="pricing">
+
+ <div class="section-head reveal">
+  <small>03 / OUR PACKAGES</small>
+  <h2>SIMPLE. <span>TRANSPARENT.</span></h2>
+  <p>Beautiful digital experiences at affordable prices.</p>
+ </div>
+
+ <div class="price-grid">
+
+  <div class="price-card reveal">
+   <h3>BASIC</h3>
+   <div class="price">₹199</div>
+   <div class="sub">Your special moments, beautifully presented.</div>
+
+   <ul>
+    <li>Personalized website</li>
+    <li>Photo gallery</li>
+    <li>Personal messages</li>
+    <li>QR code access</li>
+   </ul>
+
+   <a class="gold-btn package-btn"
+   href="#contact" data-package="Basic ₹199">SELECT BASIC ↗</a>
+  </div>
+
+  <div class="price-card popular reveal">
+   <div class="popular-tag">POPULAR CHOICE</div>
+   <h3>PREMIUM</h3>
+   <div class="price">₹399</div>
+   <div class="sub">More creativity. More special memories.</div>
+
+   <ul>
+    <li>Everything in Basic</li>
+    <li>Premium animations</li>
+    <li>Interactive surprises</li>
+    <li>Memory sections</li>
+    <li>QR code access</li>
+   </ul>
+
+   <a class="gold-btn package-btn"
+   href="#contact" data-package="Premium ₹399">SELECT PREMIUM ↗</a>
+  </div>
+
+  <div class="price-card reveal">
+   <h3>LUXURY</h3>
+   <div class="price">₹899</div>
+   <div class="sub">A complete personalized experience.</div>
+
+   <ul>
+    <li>Everything in Premium</li>
+    <li>Luxury custom design</li>
+    <li>Advanced interactions</li>
+    <li>Multiple surprise sections</li>
+    <li>Premium QR experience</li>
+   </ul>
+
+   <a class="gold-btn package-btn"
+   href="#contact" data-package="Luxury ₹899">SELECT LUXURY ↗</a>
+  </div>
+
+ </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+ <div class="reveal">
+
+  <small style="color:var(--gold);letter-spacing:5px">
+   04 / LET'S WORK TOGETHER
+  </small>
+
+  <h2>
+   YOUR MOMENT.<br>
+   <span>OUR CREATION.</span>
+  </h2>
+
+  <p>
+   Have a birthday surprise, wedding invitation,
+   special event or creative idea?
+   Let's create something unforgettable together.
+  </p>
+
+  <a class="gold-btn"
+  id="contactButton"
+  href="https://www.instagram.com/cs_customize_17/"
+  target="_blank"
+  rel="noopener noreferrer">
+  CONTACT US ON INSTAGRAM ↗</a>
+
+  <a class="contact-id"
+  href="https://www.instagram.com/cs_customize_17/"
+  target="_blank"
+  rel="noopener noreferrer">@CS_CUSTOMIZE_17</a>
+
+ </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+ <h2>CS <span>CUSTOMIZE 17</span></h2>
+ <p>DIGITAL INVITATIONS · SURPRISE WEBSITES · CREATIVE EXPERIENCES</p>
+ <p>NOT JUST A GIFT. IT'S A FEELING.</p>
+ <p>© 2026 CS CUSTOMIZE 17. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+
+/* =====================================
+   1. SCROLL REVEAL
+   IMPORTANT: INITIALIZE OBSERVER FIRST
+===================================== */
+
+let observer = null;
+
+function observeReveals(){
+
+ if(observer){
+  observer.disconnect();
+ }
+
+ if(!("IntersectionObserver" in window)){
+  document.querySelectorAll(".reveal").forEach(el=>{
+   el.classList.add("visible");
+  });
+  return;
+ }
+
+ observer = new IntersectionObserver(entries=>{
+
+  entries.forEach(entry=>{
+
+   if(entry.isIntersecting){
+
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+
+   }
+
+  });
+
+ },{threshold:0.12});
+
+ document.querySelectorAll(".reveal:not(.visible)")
+ .forEach(el=>observer.observe(el));
+
+}
+
+
+/* =====================================
+   2. DEMO GALLERY
+===================================== */
+
+const demos = [
+
+ {
+  name:"Birthday Surprise",
+  category:"BIRTHDAY",
+  icon:"🎂",
+  description:"A special birthday website filled with memories.",
+  link:"https://cscustomize.github.io/bdaygirl/"
+ },
+
+ {
+  name:"Wedding Invitation",
+  category:"WEDDING",
+  icon:"💍",
+  description:"An elegant digital wedding invitation.",
+  link:"https://cscustomize.github.io/card/"
+ },
+
+ {
+  name:"Love Surprise",
+  category:"LOVE",
+  icon:"❤️",
+  description:"A romantic personalized surprise experience.",
+  link:"https://cscustomize.github.io/ramletter/"
+ },
+
+ {
+  name:"New year Invitation",
+  category:"EVENT",
+  icon:"🎉",
+  description:"A modern invitation for a special celebration.",
+  link:"https://cscustomize.github.io/new-year-to-/"
+ },
+
+ {
+  name:"Anniversary Memories",
+  category:"ANNIVERSARY",
+  icon:"🌹",
+  description:"A beautiful journey of love and togetherness.",
+  link:"https://cscustomize.github.io/rahul-priya-anniversary/"
+ },
+
+ {
+  name:"Baby Memories",
+  category:"SPECIAL MOMENTS",
+  icon:"🧸",
+  description:"Precious milestones and memorable moments.",
+  link:"https://cscustomize.github.io/divyabday/"
+ }
+
+];
+
+
+/* CREATE DEMO CARDS */
+
+function displayDemos(){
+
+ const grid=document.getElementById("demoGrid");
+
+ grid.innerHTML="";
+
+ const validDemos=demos.filter(demo=>{
+
+  if(!demo.link)return false;
+
+  try{
+
+   const url=new URL(demo.link.trim());
+
+   return url.protocol==="https:" || url.protocol==="http:";
+
+  }catch(error){
+
+   return false;
+
+  }
+
+ });
+
+ if(validDemos.length===0){
+
+  grid.innerHTML=`
+   <div class="empty">
+    YOUR DEMOS WILL APPEAR HERE.<br>
+    Add your actual website links in the DEMOS section
+    inside the HTML code.
+   </div>`;
+
+  return;
+
+ }
+
+ validDemos.forEach(demo=>{
+
+  const card=document.createElement("article");
+  card.className="demo-card reveal";
+
+  const cover=document.createElement("div");
+  cover.className="demo-cover";
+
+  const icon=document.createElement("span");
+  icon.textContent=demo.icon;
+
+  cover.appendChild(icon);
+
+  const info=document.createElement("div");
+  info.className="demo-info";
+
+  const category=document.createElement("small");
+  category.textContent=demo.category;
+
+  const title=document.createElement("h3");
+  title.textContent=demo.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=demo.description;
+
+  const link=document.createElement("a");
+
+  link.className="demo-link";
+  link.textContent="VIEW COMPLETE WEBSITE ↗";
+  link.href=demo.link.trim();
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+
+  info.append(category,title,desc,link);
+
+  card.append(cover,info);
+
+  grid.appendChild(card);
+
+ });
+
+ observeReveals();
+
+}
+
+
+/* =====================================
+   3. GOLD PARTICLES
+===================================== */
+
+function createParticles(){
+
+ const particleBox=document.getElementById("particles");
+
+ for(let i=0;i<35;i++){
+
+  const p=document.createElement("div");
+
+  p.className="particle";
+
+  p.style.left=Math.random()*100+"%";
+
+  p.style.animationDuration=
+  (8+Math.random()*14)+"s";
+
+  p.style.animationDelay=
+  (-Math.random()*15)+"s";
+
+  const size=2+Math.random()*3;
+
+  p.style.width=size+"px";
+  p.style.height=size+"px";
+
+  particleBox.appendChild(p);
+
+ }
+
+}
+
+
+/* =====================================
+   4. PACKAGE SELECTION
+===================================== */
+
+let selectedPackage="";
+
+const contactButton=document.getElementById("contactButton");
+
+document.querySelectorAll(".package-btn").forEach(button=>{
+
+ button.addEventListener("click",function(){
+
+  selectedPackage=this.dataset.package;
+
+  const message=
+  "Hello CS Customize 17! I am interested in the "+
+  selectedPackage+
+  " package. Please share the details.";
+
+  contactButton.dataset.message=message;
+
+  contactButton.href="https://ig.me/m/CS_customize_17";
+
+ });
+
+});
+
+
+/* =====================================
+   5. INSTAGRAM CONTACT
+===================================== */
+
+contactButton.addEventListener("click",function(){
+
+ const message=this.dataset.message;
+
+ if(!message){
+
+  return;
+
+ }
+
+ try{
+
+  const area=document.createElement("textarea");
+
+  area.value=message;
+
+  area.setAttribute("readonly","");
+
+  area.style.position="fixed";
+  area.style.opacity="0";
+
+  document.body.appendChild(area);
+
+  area.select();
+
+  const copied=document.execCommand("copy");
+
+  area.remove();
+
+  if(copied){
+
+   alert("Enquiry copied! Paste it into Instagram and send.");
+
+  }else{
+
+   alert("Please mention your selected package in Instagram DM.");
+
+  }
+
+ }catch(error){
+
+  alert("Please mention your selected package in Instagram DM.");
+
+ }
+
+});
+
+
+/* =====================================
+   6. START WEBSITE
+===================================== */
+
+displayDemos();
+
+createParticles();
+
+observeReveals();
+
+</script>
+
+</body>
+</html>
+
